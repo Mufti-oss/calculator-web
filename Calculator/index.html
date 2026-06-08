@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="T-Rex Calculator — Kalkulator modern bertema dinosaurus dengan desain futuristik hijau neon, glassmorphism, dan efek glow premium.">
+  <meta name="keywords" content="kalkulator, calculator, t-rex, dinosaurus, modern, neon, futuristic">
+  <meta name="author" content="Mufti Rayhan">
+  <title>🦖 T-Rex Calculator — Futuristic Dino Calc</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Animated jungle particles -->
+  <div class="particles" id="particles" aria-hidden="true"></div>
+
+  <!-- Scan lines overlay -->
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <div class="app-wrapper">
+    <!-- ═══ Header ═══ -->
+    <header class="app-header" id="app-header">
+      <div class="header-left">
+        <span class="header-dino">🦖</span>
+        <h1 class="header-title">T-REX <span class="title-accent">CALCULATOR</span></h1>
+      </div>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Dark/Light Mode" title="Toggle Dark/Light Mode">
+        <span class="toggle-icon moon-icon">🌙</span>
+        <div class="toggle-track">
+          <div class="toggle-thumb"></div>
+        </div>
+        <span class="toggle-icon sun-icon">☀️</span>
+      </button>
+    </header>
+
+    <!-- ═══ Main Content: Two Panel Layout ═══ -->
+    <main class="main-content" id="main-content">
+
+      <!-- ──── LEFT PANEL: Calculator ──── -->
+      <section class="panel panel-calculator" id="panel-calculator">
+        <!-- T-Rex Logo Badge -->
+        <div class="dino-badge">
+          <svg class="dino-logo" viewBox="0 0 100 100" width="40" height="40" aria-hidden="true">
+            <text x="50" y="65" text-anchor="middle" font-size="55">🦖</text>
+          </svg>
+          <span class="badge-text">DINO CALC</span>
+          <span class="badge-version">v2.0</span>
+        </div>
+
+        <!-- Display -->
+        <div class="display" id="display-area">
+          <div class="display-dino" aria-hidden="true">🦕</div>
+          <div class="display-expression" id="expression"></div>
+          <div class="display-result" id="display">0</div>
+          <button class="copy-btn" id="copy-btn" title="Salin hasil" aria-label="Salin hasil perhitungan">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Button Grid -->
+        <div class="buttons-grid" id="buttons-grid">
+          <!-- Row 1: Utility & Operator -->
+          <button class="btn btn-danger" data-action="clear" id="btn-clear">C</button>
+          <button class="btn btn-danger" data-action="backspace" id="btn-backspace">⌫</button>
+          <button class="btn btn-operator" data-action="percent" id="btn-percent">%</button>
+          <button class="btn btn-operator" data-action="operator" data-value="÷" id="btn-divide">÷</button>
+
+          <!-- Row 2 -->
+          <button class="btn btn-number" data-action="number" data-value="7" id="btn-7">7</button>
+          <button class="btn btn-number" data-action="number" data-value="8" id="btn-8">8</button>
+          <button class="btn btn-number" data-action="number" data-value="9" id="btn-9">9</button>
+          <button class="btn btn-operator" data-action="operator" data-value="×" id="btn-multiply">×</button>
+
+          <!-- Row 3 -->
+          <button class="btn btn-number" data-action="number" data-value="4" id="btn-4">4</button>
+          <button class="btn btn-number" data-action="number" data-value="5" id="btn-5">5</button>
+          <button class="btn btn-number" data-action="number" data-value="6" id="btn-6">6</button>
+          <button class="btn btn-operator" data-action="operator" data-value="-" id="btn-subtract">−</button>
+
+          <!-- Row 4 -->
+          <button class="btn btn-number" data-action="number" data-value="1" id="btn-1">1</button>
+          <button class="btn btn-number" data-action="number" data-value="2" id="btn-2">2</button>
+          <button class="btn btn-number" data-action="number" data-value="3" id="btn-3">3</button>
+          <button class="btn btn-operator" data-action="operator" data-value="+" id="btn-add">+</button>
+
+          <!-- Row 5 -->
+          <button class="btn btn-special" data-action="sqrt" id="btn-sqrt">√</button>
+          <button class="btn btn-number" data-action="number" data-value="0" id="btn-0">0</button>
+          <button class="btn btn-special" data-action="square" id="btn-square">x²</button>
+          <button class="btn btn-equals" data-action="calculate" id="btn-equals">=</button>
+
+          <!-- Row 6: Extra -->
+          <button class="btn btn-number btn-extra" data-action="negate" id="btn-negate">±</button>
+          <button class="btn btn-number btn-extra" data-action="decimal" id="btn-decimal">.</button>
+        </div>
+      </section>
+
+      <!-- ──── RIGHT PANEL: History ──── -->
+      <aside class="panel panel-history" id="panel-history">
+        <!-- T-Rex Illustration -->
+        <div class="history-dino-art" aria-hidden="true">
+          <div class="trex-scene">
+            <div class="trex-glow"></div>
+            <div class="trex-large">🦖</div>
+            <div class="trex-ground"></div>
+          </div>
+        </div>
+
+        <div class="history-header">
+          <h2 class="history-title">
+            <span class="history-icon">📋</span> HISTORY
+          </h2>
+          <button class="history-clear-btn" id="history-clear" title="Hapus semua riwayat" aria-label="Hapus semua riwayat">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+            </svg>
+          </button>
+        </div>
+
+        <ul class="history-list" id="history-list" aria-label="Riwayat perhitungan">
+          <!-- History items rendered by JS -->
+        </ul>
+
+        <div class="history-empty" id="history-empty">
+          <span class="empty-dino">🥚</span>
+          <p>Belum ada riwayat</p>
+          <p class="empty-sub">Mulai menghitung!</p>
+        </div>
+      </aside>
+    </main>
+
+    <!-- ═══ Mobile History Toggle ═══ -->
+    <button class="mobile-history-toggle" id="mobile-history-toggle" aria-label="Toggle history panel">
+      <span>📋</span> Riwayat
+      <span class="history-count" id="history-count">0</span>
+    </button>
+
+    <!-- ═══ Footer ═══ -->
+    <footer class="app-footer" id="app-footer">
+      <p class="footer-text">
+        🦖 <span class="footer-rawr">Rawr!</span> Hitung dengan T-Rex! &nbsp;·&nbsp;
+        <kbd>Enter</kbd> = Hitung &nbsp;·&nbsp; <kbd>Del</kbd> = Clear &nbsp;·&nbsp; <kbd>Backspace</kbd> = ⌫
+      </p>
+    </footer>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
